@@ -1,0 +1,26 @@
+<app-pagination [page]="page" (pageChange)="changePage($event)"></app-pagination>
+
+<div class="table-responsive">
+  <table class="table table-striped table-sm">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Vendedor</th>
+        <th>Clientes visitados</th>
+        <th>Negócios fechados</th>
+        <th>Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let x of page.content">
+        <td>{{ x.date | date:'dd/MM/yyyy' }}</td>
+        <td>{{ x.seller.name }}</td>
+        <td>{{ x.visited }}</td>
+        <td>{{ x.deals }}</td>
+        <td>{{ x.amount | number:'1.2-2' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
